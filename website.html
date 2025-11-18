@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ITC</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .nav { margin-bottom: 20px; }
+        button { margin: 5px; padding: 10px 20px; cursor: pointer; }
+        .section { display: none; border: 1px solid #ccc; padding: 20px; border-radius: 5px; }
+        .active { display: block; }
+    </style>
+</head>
+<body>
+    <h1>ITC</h1>
+    <div class="nav">
+        <button onclick="showSection('assign1')">Assignment #1</button>
+        <button onclick="showSection('assign2')">Assignment #2</button>
+        <button onclick="showSection('assign3')">Assignment #3</button>
+        <button onclick="showSection('assign4')">Assignment #4</button>
+    </div>
+
+
+    <div id="assign1" class="section">
+        <h2>Assignment #1 - Conversion</h2>
+        <h3>Celsius to Fahrenheit</h3>
+        <input id="celsius" type="number" placeholder="Enter Celsius" />
+        <button onclick="cToF()">Convert</button>
+        <p id="cToFResult"></p>
+
+        <h3>Fahrenheit to Celsius</h3>
+        <input id="fahrenheit" type="number" placeholder="Enter Fahrenheit" />
+        <button onclick="fToC()">Convert</button>
+        <p id="fToCResult"></p>
+
+        <h3>Meters to Feet</h3>
+        <input id="meters" type="number" placeholder="Enter Meters" />
+        <button onclick="mToF()">Convert</button>
+        <p id="mToFResult"></p>
+
+        <h3>Feet to Meters</h3>
+        <input id="feet" type="number" placeholder="Enter Feet" />
+        <button onclick="fToM()">Convert</button>
+        <p id="fToMResult"></p>
+    </div>
+
+
+    <div id="assign2" class="section">
+        <h2>Assignment #2 - Income Tax Calculator</h2>
+        <input id="income" type="number" placeholder="Enter Income" />
+        <button onclick="calculateTax()">Calculate Tax</button>
+        <p id="taxResult"></p>
+    </div>
+
+
+    <div id="assign3" class="section">
+        <h2>Assignment #3 - Loop Calculations</h2>
+        <input id="numN" type="number" placeholder="Enter N" />
+        <button onclick="calculateLoops()">Calculate</button>
+        <p id="loopResults"></p>
+    </div>
+
+
+    <div id="assign4" class="section">
+        <h2>Assignment #4 - Simple Payroll</h2>
+        <input id="hours" type="number" placeholder="Enter Hours Worked" />
+        <input id="rate" type="number" placeholder="Enter Hourly Rate" />
+        <button onclick="calculatePayroll()">Calculate Payroll</button>
+        <p id="payrollResult"></p>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(id).classList.add('active');
+        }
+
+        function cToF() {
+            const c = parseFloat(document.getElementById('celsius').value);
+            document.getElementById('cToFResult').innerText = `Fahrenheit: ${(c * 9/5) + 32}`;
+        }
+        function fToC() {
+            const f = parseFloat(document.getElementById('fahrenheit').value);
+            document.getElementById('fToCResult').innerText = `Celsius: ${(f - 32) * 5/9}`;
+        }
+        function mToF() {
+            const m = parseFloat(document.getElementById('meters').value);
+            document.getElementById('mToFResult').innerText = `Feet: ${m * 3.28084}`;
+        }
+        function fToM() {
+            const f = parseFloat(document.getElementById('feet').value);
+            document.getElementById('fToMResult').innerText = `Meters: ${f / 3.28084}`;
+        }
+
+        function calculateTax() {
+            const income = parseFloat(document.getElementById('income').value);
+            let tax = 0;
+            if (income <= 10000) tax = income * 0.05;
+            else if (income <= 50000) tax = income * 0.1;
+            else tax = income * 0.15;
+            document.getElementById('taxResult').innerText = `Income Tax: ${tax}`;
+        }
+
+        function calculateLoops() {
+            const n = parseInt(document.getElementById('numN').value);
+            let factorial = 1, sum = 0, average = 0;
+
+            let i = 1;
+            while(i <= n) { factorial *= i; i++; }
+
+            i = 1;
+            do { sum += i; i++; } while(i <= n);
+
+            for(let j = 1; j <= n; j++) { average += j; }
+            average /= n;
+
+            document.getElementById('loopResults').innerText = `Factorial: ${factorial}, Sum: ${sum}, Average: ${average}`;
+        }
+
+        function calculatePayroll() {
+            const hours = parseFloat(document.getElementById('hours').value);
+            const rate = parseFloat(document.getElementById('rate').value);
+            const pay = hours * rate;
+            document.getElementById('payrollResult').innerText = `Total Pay: ${pay}`;
+        }
+    </script>
+</body>
+</html>
